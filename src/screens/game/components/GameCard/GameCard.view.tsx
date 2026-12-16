@@ -78,6 +78,7 @@ const styles = StyleSheet.create({
     height: 130,
     marginBottom: 8,
     borderWidth: 1,
+    borderColor: colors.grayscale.gray300,
   },
   container: {
     flex: 1,
@@ -89,7 +90,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     width: "100%",
     height: "100%",
-    borderColor: colors.grayscale.gray400,
+    borderColor: colors.grayscale.gray300,
     borderRadius: 16,
     backfaceVisibility: "hidden",
   },

@@ -56,6 +56,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     overflow: "hidden",
     borderWidth: 1,
+    borderColor: colors.grayscale.gray300,
   },
   content: {
     padding: 20,

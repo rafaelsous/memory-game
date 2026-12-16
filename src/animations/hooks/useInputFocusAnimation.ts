@@ -31,7 +31,7 @@ export function useInputFocusAnimation({
     const borderColor = interpolateColor(
       focus.value,
       [0, 1],
-      [colors.grayscale.gray400, colors.accent.cyan],
+      [colors.grayscale.gray300, colors.accent.cyan],
     );
 
     return {

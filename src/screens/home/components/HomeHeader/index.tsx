@@ -64,6 +64,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     backgroundColor: colors.grayscale.gray500,
     borderWidth: 1,
-    borderColor: colors.grayscale.gray400,
+    borderColor: colors.grayscale.gray300,
   },
 });

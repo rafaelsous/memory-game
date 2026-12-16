@@ -5,6 +5,7 @@ import { colors } from "@/constants/colors";
 import { AppText } from "@/shared/components/AppText";
 import { CardGrid } from "./components/CardGrid";
 import { CountDownOverlay } from "./components/CountDownOverlay";
+import { DefeatModalView } from "./components/DefeatModal/DefeatModal.view";
 import { GameHeaderView } from "./components/GameHeader/GameHeader.view";
 import { useGameViewModel } from "./useGame.viewModel";
 
@@ -30,6 +31,12 @@ export function GameView({
       <CountDownOverlay
         visibleCountDown={visibleCountdown}
         handleCountdownComplete={handleCountdownComplete}
+      />
+
+      <DefeatModalView
+        visible={true}
+        onTryAgain={() => {}}
+        onGoHome={() => {}}
       />
     </SafeAreaView>
   );

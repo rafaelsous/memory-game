@@ -65,7 +65,7 @@ export function LoginView({
               <View style={styles.buttonGlow}>
                 <Animated.View style={handleSubmitPressAnimation.animatedStyle}>
                   <LinearGradient
-                    colors={gradients.colorful}
+                    colors={gradients.primary}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 2 }}
                     style={styles.buttonGradient}
@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
     color: colors.grayscale.white,
     backgroundColor: colors.grayscale.gray500,
     borderWidth: 1,
-    borderColor: colors.grayscale.gray400,
+    borderColor: colors.grayscale.gray300,
     borderRadius: 50,
     textAlign: "center",
   },
@@ -158,6 +158,6 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 16,
     fontWeight: "bold",
-    color: colors.grayscale.white,
+    color: colors.grayscale.gray700,
   },
 });

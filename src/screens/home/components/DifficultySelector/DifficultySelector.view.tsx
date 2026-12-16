@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: 8,
     borderWidth: 1,
-    borderColor: colors.grayscale.gray400,
+    borderColor: colors.grayscale.gray300,
     borderRadius: 999,
   },
   indicator: {
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     zIndex: 0,
     backgroundColor: colors.grayscale.gray500,
     borderWidth: 1,
-    borderColor: colors.grayscale.gray400,
+    borderColor: colors.grayscale.gray300,
     borderRadius: 999,
   },
 });

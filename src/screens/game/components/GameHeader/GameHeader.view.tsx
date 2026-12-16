@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.grayscale.gray450,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: colors.grayscale.gray400,
+    borderColor: colors.grayscale.gray300,
   },
   countdown: {
     width: 100,
@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.grayscale.gray450,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: colors.grayscale.gray400,
+    borderColor: colors.grayscale.gray300,
   },
   countdownText: {
     fontSize: 16,

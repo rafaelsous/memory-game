@@ -1,0 +1,102 @@
+import { BlurView } from "expo-blur";
+import { Clock, X } from "lucide-react-native";
+import { Animated, Modal, Pressable, StyleSheet, View } from "react-native";
+
+import { useModalAnimation } from "@/animations/hooks/useModalAnimation";
+import { colors } from "@/constants/colors";
+import { AppText } from "@/shared/components/AppText";
+
+interface DefeatModalViewProps {
+  visible: boolean;
+  onTryAgain: () => void;
+  onGoHome: () => void;
+}
+
+export function DefeatModalView({
+  visible,
+  onTryAgain,
+  onGoHome,
+}: DefeatModalViewProps) {
+  const { animatedStyle } = useModalAnimation({ visible });
+
+  return (
+    <Modal visible={visible} transparent animationType="fade">
+      <BlurView style={styles.overlay} intensity={10} tint="dark">
+        <Animated.View style={[animatedStyle, styles.modalContainer]}>
+          <Pressable style={styles.closeButton} onPress={onGoHome}>
+            <X size={20} color={colors.grayscale.white} />
+          </Pressable>
+
+          <Clock size={32} color={colors.feedback.danger} />
+
+          <View style={styles.titleContainer}>
+            <AppText style={styles.title}>Ops, seu tempo acabou!</AppText>
+            <AppText style={styles.message}>
+              O tempo para finalizar o desafio terminou. Que tal tentar de novo?
+            </AppText>
+          </View>
+
+          <Pressable style={styles.button} onPress={onTryAgain}>
+            <AppText style={styles.buttonText}>Jogar novamente</AppText>
+          </Pressable>
+        </Animated.View>
+      </BlurView>
+    </Modal>
+  );
+}
+
+const styles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 24,
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+  },
+  modalContainer: {
+    width: "100%",
+    maxWidth: 400,
+    padding: 32,
+    alignItems: "center",
+    borderRadius: 24,
+    backgroundColor: colors.grayscale.gray500,
+    borderWidth: 1,
+    borderColor: colors.grayscale.gray300,
+    gap: 20,
+  },
+  closeButton: {
+    position: "absolute",
+    top: 22,
+    right: 22,
+  },
+  titleContainer: {
+    gap: 8,
+  },
+  title: {
+    fontSize: 20,
+    fontFamily: "Baloo2_800ExtraBold",
+    textAlign: "center",
+  },
+  message: {
+    paddingHorizontal: 8,
+    fontSize: 16,
+    color: colors.grayscale.gray200,
+    textAlign: "center",
+    lineHeight: 24,
+  },
+  button: {
+    width: "100%",
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: colors.grayscale.gray300,
+  },
+  buttonText: {
+    fontSize: 16,
+    fontFamily: "Baloo2_800ExtraBold",
+    textAlign: "center",
+  },
+});
