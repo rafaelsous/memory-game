@@ -2,12 +2,7 @@ import { CardItem } from "@/shared/utils/challenge";
 import { Difficulty } from "./difficulty";
 
 export type GameStatus =
-  | "idle"
-  | "countdown"
-  | "playing"
-  | "paused"
-  | "finished"
-  | "timeout";
+  "idle" | "countdown" | "playing" | "paused" | "finished" | "timeout";
 
 export interface Challenge {
   id: string;

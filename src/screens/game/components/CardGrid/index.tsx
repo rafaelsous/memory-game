@@ -15,7 +15,9 @@ export function CardGrid({
   const { cards } = useGameStore();
 
   return (
-    <View style={[styles.grid, (visibleCountdown || !showCards) && styles.hidden]}>
+    <View
+      style={[styles.grid, (visibleCountdown || !showCards) && styles.hidden]}
+    >
       {cards.map((card, index) => (
         <GameCard key={`card-${card.id}`} card={card} index={index} />
       ))}
