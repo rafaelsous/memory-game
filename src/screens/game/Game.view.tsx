@@ -13,8 +13,8 @@ export function GameView({
   selectedTheme,
   visibleCountdown,
   showCards,
-  handleExit,
   handleGoBack,
+  handleGoHome,
   handleTryAgain,
   handleCountdownComplete,
   visibleTimeoutModal,
@@ -40,7 +40,7 @@ export function GameView({
       <DefeatModalView
         visible={visibleTimeoutModal}
         onTryAgain={handleTryAgain}
-        onGoHome={handleExit}
+        onGoHome={handleGoHome}
       />
     </SafeAreaView>
   );

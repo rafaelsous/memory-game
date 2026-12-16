@@ -45,6 +45,8 @@ export function useCardTimeoutAnimation() {
 
   const onReset = useCallback(() => {
     translateY.value = 0;
+    rotation.value = 0;
+    opacity.value = 1;
   }, [translateY]);
 
   const animatedStyle = useAnimatedStyle(() => ({

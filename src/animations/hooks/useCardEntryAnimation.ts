@@ -31,6 +31,17 @@ export function useCardEntryAnimation({
   const { entryAnimationType, shouldAnimate } = useAnimationStore();
 
   useEffect(() => {
+    if (!shouldAnimate) {
+      // If animations are disabled, set the card to its final state immediately
+      translateX.value = 0;
+      translateY.value = 0;
+      opacity.value = 0;
+      scale.value = 1.2;
+      rotation.value = 0;
+
+      return;
+    }
+
     if (shouldAnimate) {
       const config = ANIMATION_TIMINGS.entry[entryAnimationType];
 

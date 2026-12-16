@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { CardEntryAnimationType } from "@/animations/config/animation.config";
 import { useAnimationStore } from "@/animations/store/animation.store";
@@ -26,6 +26,7 @@ export function useGameViewModel() {
     status,
     cards,
     resetGame,
+    clearGame,
   } = useGameStore();
   const { entryAnimationType, setShouldAnimate, setEntryAnimationType } =
     useAnimationStore();
@@ -33,7 +34,6 @@ export function useGameViewModel() {
   const [showCards, setShowCards] = useState(false);
 
   const [visibleTimeoutModal, setVisibleTimeoutModal] = useState(false);
-  const isExitingRef = useRef(false);
 
   const { themeId, difficulty } = useLocalSearchParams<{
     themeId: string;
@@ -71,19 +71,20 @@ export function useGameViewModel() {
 
   const handleTryAgain = useCallback(() => {
     setVisibleTimeoutModal(false);
+    setVisibleCountdown(true);
+    setShowCards(false);
+    setShouldAnimate(false);
     resetGame();
-
-    createSequence()
-      .wait(300)
-      .do(() => {
-        setVisibleCountdown(true);
-        setShowCards(false);
-      })
-      .run();
-  }, [setVisibleCountdown, setShowCards, resetGame]);
+  }, [resetGame, setShouldAnimate]);
 
   const handleExit = useCallback(() => {
     setVisibleTimeoutModal(false);
+
+    router.replace("/(private)/home");
+  }, []);
+
+  const handleGoHome = useCallback(() => {
+    clearGame();
 
     router.replace("/(private)/home");
   }, []);
@@ -141,5 +142,6 @@ export function useGameViewModel() {
     handleCountdownComplete,
     handleTryAgain,
     handleExit,
+    handleGoHome,
   };
 }

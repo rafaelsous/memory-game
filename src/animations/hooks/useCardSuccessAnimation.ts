@@ -9,16 +9,21 @@ export function useCardSuccessAnimation() {
   const scale = useSharedValue(1);
   const opacity = useSharedValue(1);
 
-  const playSuccess = () => {
+  const playSuccessAnimation = () => {
     scale.value = withSequence(
       withTiming(1.1, { duration: 220 }),
       withTiming(1, { duration: 150 }),
     );
   };
 
-  const fadeOut = () => {
+  const fadeOutAnimation = () => {
     opacity.value = withTiming(0, { duration: 300 });
     scale.value = withTiming(0.8, { duration: 300 });
+  };
+
+  const resetAnimation = () => {
+    scale.value = 1;
+    opacity.value = 1;
   };
 
   const animatedStyle = useAnimatedStyle(() => ({
@@ -26,5 +31,10 @@ export function useCardSuccessAnimation() {
     opacity: opacity.value,
   }));
 
-  return { animatedStyle, playSuccess, fadeOut };
+  return {
+    animatedStyle,
+    playSuccessAnimation,
+    fadeOutAnimation,
+    resetAnimation,
+  };
 }

@@ -37,12 +37,16 @@ export function useGameCardViewModel({
 
   const {
     animatedStyle: successCardAnimatedStyle,
-    playSuccess,
-    fadeOut,
+    playSuccessAnimation,
+    fadeOutAnimation,
+    resetAnimation: resetSuccessAnimation,
   } = useCardSuccessAnimation();
 
-  const { animatedStyle: timeoutCardAnimatedStyle, onFall } =
-    useCardTimeoutAnimation();
+  const {
+    animatedStyle: timeoutCardAnimatedStyle,
+    onFall,
+    onReset: resetTimeoutAnimation,
+  } = useCardTimeoutAnimation();
 
   const frontAnimatedStyle = useAnimatedStyle(() => ({
     transform: [
@@ -76,20 +80,31 @@ export function useGameCardViewModel({
 
   useEffect(() => {
     if (card.isMatched) {
-      playSuccess();
+      playSuccessAnimation();
 
       setTimeout(() => {
-        fadeOut();
+        fadeOutAnimation();
       }, 600);
     }
-  }, [card.isMatched, playSuccess, fadeOut]);
+  }, [card.isMatched, playSuccessAnimation, fadeOutAnimation]);
 
   useEffect(() => {
     if (status === "timeout" && !card.isMatched) {
       const randomDelay = Math.floor(Math.random() * 200);
       onFall(randomDelay);
     }
-  }, [status, card.isMatched]);
+
+    if (status === "countdown") {
+      resetSuccessAnimation();
+      resetTimeoutAnimation();
+    }
+  }, [
+    status,
+    card.isMatched,
+    onFall,
+    resetSuccessAnimation,
+    resetTimeoutAnimation,
+  ]);
 
   return {
     card,
