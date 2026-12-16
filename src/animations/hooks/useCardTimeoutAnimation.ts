@@ -7,6 +7,8 @@ import {
   withTiming,
 } from "react-native-reanimated";
 
+import { ANIMATION_TIMINGS } from "../config/animation.config";
+
 export function useCardTimeoutAnimation() {
   const translateY = useSharedValue(0);
   const rotation = useSharedValue(0);
@@ -14,22 +16,29 @@ export function useCardTimeoutAnimation() {
 
   const onFall = useCallback(
     (delay: number) => {
+      const config = ANIMATION_TIMINGS.fall;
       const randomRotation = (Math.random() - 0.5) * 60;
 
       translateY.value = withDelay(
         delay,
-        withTiming(800, { duration: 600, easing: Easing.in(Easing.cubic) }),
+        withTiming(800, {
+          duration: config.duration,
+          easing: Easing.in(Easing.cubic),
+        }),
       );
 
       rotation.value = withDelay(
         delay,
         withTiming(randomRotation, {
-          duration: 300,
+          duration: config.rotationDuration,
           easing: Easing.out(Easing.ease),
         }),
       );
 
-      opacity.value = withDelay(delay + 300, withTiming(0, { duration: 200 }));
+      opacity.value = withDelay(
+        delay + config.opacityDelay,
+        withTiming(0, { duration: config.opacityDuration }),
+      );
     },
     [translateY, rotation, opacity],
   );

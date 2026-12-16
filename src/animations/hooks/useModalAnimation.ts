@@ -1,5 +1,9 @@
 import { useEffect } from "react";
-import { useSharedValue, withSpring } from "react-native-reanimated";
+import {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from "react-native-reanimated";
 
 import { SPRING_CONFIG } from "../config/animation.config";
 
@@ -21,10 +25,10 @@ export function useModalAnimation({ visible }: UseModalAnimationProps) {
     }
   }, [visible, translateY, opacity]);
 
-  const animatedStyle = {
+  const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: translateY.value }],
     opacity: opacity.value,
-  };
+  }));
 
   return { animatedStyle };
 }

@@ -59,6 +59,13 @@ export const ANIMATION_TIMINGS: AnimationTiming = {
       delayBetweenCards: 40,
     },
   },
+  fall: {
+    duration: 600,
+    rotationDuration: 300,
+    opacityDuration: 200,
+    opacityDelay: 400,
+    maxRandomDelay: 200,
+  },
 };
 
 export const ANIMATION_EASINGS = {

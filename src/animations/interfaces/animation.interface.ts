@@ -8,4 +8,11 @@ export interface AnimationTiming {
       delayBetweenCards: number;
     }
   >;
+  fall: {
+    duration: number;
+    rotationDuration: number;
+    opacityDuration: number;
+    opacityDelay: number;
+    maxRandomDelay: number;
+  };
 }

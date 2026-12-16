@@ -1,6 +1,7 @@
 import { BlurView } from "expo-blur";
 import { Clock, X } from "lucide-react-native";
-import { Animated, Modal, Pressable, StyleSheet, View } from "react-native";
+import { Modal, Pressable, StyleSheet, View } from "react-native";
+import Animated from "react-native-reanimated";
 
 import { useModalAnimation } from "@/animations/hooks/useModalAnimation";
 import { colors } from "@/constants/colors";

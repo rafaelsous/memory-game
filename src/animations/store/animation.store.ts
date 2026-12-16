@@ -14,7 +14,7 @@ interface AnimationStore {
 export const useAnimationStore = create<AnimationStore>((set) => ({
   entryAnimationType: "throw",
   isAnimating: false,
-  shouldAnimate: true,
+  shouldAnimate: false,
   setEntryAnimationType: (entryAnimationType) => set({ entryAnimationType }),
   setIsAnimating: (isAnimating) => set({ isAnimating }),
   setShouldAnimate: (shouldAnimate) => set({ shouldAnimate }),

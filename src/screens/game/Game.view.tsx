@@ -12,8 +12,12 @@ import { useGameViewModel } from "./useGame.viewModel";
 export function GameView({
   selectedTheme,
   visibleCountdown,
+  showCards,
+  handleExit,
   handleGoBack,
+  handleTryAgain,
   handleCountdownComplete,
+  visibleTimeoutModal,
 }: Readonly<ReturnType<typeof useGameViewModel>>) {
   return (
     <SafeAreaView style={styles.container}>
@@ -26,7 +30,7 @@ export function GameView({
         </AppText>
       </View>
 
-      <CardGrid />
+      <CardGrid visibleCountdown={visibleCountdown} showCards={showCards} />
 
       <CountDownOverlay
         visibleCountDown={visibleCountdown}
@@ -34,9 +38,9 @@ export function GameView({
       />
 
       <DefeatModalView
-        visible={true}
-        onTryAgain={() => {}}
-        onGoHome={() => {}}
+        visible={visibleTimeoutModal}
+        onTryAgain={handleTryAgain}
+        onGoHome={handleExit}
       />
     </SafeAreaView>
   );

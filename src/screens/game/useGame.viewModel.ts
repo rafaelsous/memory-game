@@ -1,9 +1,12 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { CardEntryAnimationType } from "@/animations/config/animation.config";
 import { useAnimationStore } from "@/animations/store/animation.store";
-import { getEntryAnimationDuration } from "@/animations/utils/animation.utils";
+import {
+  getEntryAnimationDuration,
+  getFallAnimationDuration,
+} from "@/animations/utils/animation.utils";
 import { difficultyConfigs } from "@/shared/interfaces/challenge";
 import { Difficulty } from "@/shared/interfaces/difficulty";
 import { useGameStore } from "@/shared/stores/game.store";
@@ -15,13 +18,22 @@ function handleGoBack() {
 }
 
 export function useGameViewModel() {
-  const { initGame, previewAllCards, hideAllCards, startGame, status, cards } =
-    useGameStore();
+  const {
+    initGame,
+    previewAllCards,
+    hideAllCards,
+    startGame,
+    status,
+    cards,
+    resetGame,
+  } = useGameStore();
   const { entryAnimationType, setShouldAnimate, setEntryAnimationType } =
     useAnimationStore();
-  const [visibleCountdown, setVisibleCountdown] = useState(
-    status === "countdown",
-  );
+  const [visibleCountdown, setVisibleCountdown] = useState(true);
+  const [showCards, setShowCards] = useState(false);
+
+  const [visibleTimeoutModal, setVisibleTimeoutModal] = useState(false);
+  const isExitingRef = useRef(false);
 
   const { themeId, difficulty } = useLocalSearchParams<{
     themeId: string;
@@ -33,6 +45,7 @@ export function useGameViewModel() {
   const handleCountdownComplete = useCallback(() => {
     setVisibleCountdown(false);
     setShouldAnimate(true);
+    requestAnimationFrame(() => setShowCards(true));
 
     const totalAnimationTime = getEntryAnimationDuration(
       cards.length,
@@ -56,10 +69,32 @@ export function useGameViewModel() {
     setShouldAnimate,
   ]);
 
+  const handleTryAgain = useCallback(() => {
+    setVisibleTimeoutModal(false);
+    resetGame();
+
+    createSequence()
+      .wait(300)
+      .do(() => {
+        setVisibleCountdown(true);
+        setShowCards(false);
+      })
+      .run();
+  }, [setVisibleCountdown, setShowCards, resetGame]);
+
+  const handleExit = useCallback(() => {
+    setVisibleTimeoutModal(false);
+
+    router.replace("/(private)/home");
+  }, []);
+
   useEffect(() => {
     const theme = challengeTheme.find(({ id }) => id === themeId);
 
     if (theme && difficulty) {
+      setVisibleCountdown(true);
+      setShowCards(false);
+      setVisibleTimeoutModal(false);
       setShouldAnimate(false);
       const animationTypes: CardEntryAnimationType[] = ["deck", "throw"];
       const randomAnimationType =
@@ -83,10 +118,28 @@ export function useGameViewModel() {
     }
   }, [initGame, themeId, difficulty, selectedTheme]);
 
+  useEffect(() => {
+    if (status === "finished") {
+    }
+
+    if (status !== "timeout") return;
+
+    const timeoutId = setTimeout(
+      () => setVisibleTimeoutModal(true),
+      getFallAnimationDuration(),
+    );
+
+    return () => clearTimeout(timeoutId);
+  }, [status]);
+
   return {
     selectedTheme,
     visibleCountdown,
+    showCards,
+    visibleTimeoutModal,
     handleGoBack,
     handleCountdownComplete,
+    handleTryAgain,
+    handleExit,
   };
 }

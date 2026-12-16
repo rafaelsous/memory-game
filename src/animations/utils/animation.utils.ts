@@ -13,3 +13,15 @@ export function getEntryAnimationDuration(
 
   return lastCardDelay + springSettleTime + 200;
 }
+
+export function getFallAnimationDuration(): number {
+  const config = ANIMATION_TIMINGS.fall;
+
+  return (
+    config.duration +
+    config.opacityDelay +
+    config.opacityDuration +
+    config.maxRandomDelay +
+    200
+  );
+}

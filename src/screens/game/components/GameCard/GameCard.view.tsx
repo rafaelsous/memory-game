@@ -79,6 +79,8 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     borderWidth: 1,
     borderColor: colors.grayscale.gray300,
+    borderRadius: 16,
+    overflow: "hidden",
   },
   container: {
     flex: 1,
