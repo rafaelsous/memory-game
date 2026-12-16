@@ -6,6 +6,7 @@ import { AppText } from "@/shared/components/AppText";
 import { CardGrid } from "./components/CardGrid";
 import { CountDownOverlay } from "./components/CountDownOverlay";
 import { DefeatModalView } from "./components/DefeatModal/DefeatModal.view";
+import { ExitConfirmationModalView } from "./components/ExitConfirmationModal/ExitConfirmationModal.view";
 import { GameHeaderView } from "./components/GameHeader/GameHeader.view";
 import { useGameViewModel } from "./useGame.viewModel";
 
@@ -13,15 +14,18 @@ export function GameView({
   selectedTheme,
   visibleCountdown,
   showCards,
-  handleGoBack,
   handleGoHome,
   handleTryAgain,
   handleCountdownComplete,
+  handleOpenExitModal,
+  handleConfirmationExit,
+  handleCancelExit,
+  showExitModal,
   visibleTimeoutModal,
 }: Readonly<ReturnType<typeof useGameViewModel>>) {
   return (
     <SafeAreaView style={styles.container}>
-      <GameHeaderView onGoBack={handleGoBack} />
+      <GameHeaderView onGoBack={handleOpenExitModal} />
 
       <View style={styles.header}>
         <AppText style={styles.title}>{selectedTheme?.title}</AppText>
@@ -41,6 +45,12 @@ export function GameView({
         visible={visibleTimeoutModal}
         onTryAgain={handleTryAgain}
         onGoHome={handleGoHome}
+      />
+
+      <ExitConfirmationModalView
+        visible={showExitModal}
+        onCancel={handleCancelExit}
+        onConfirm={handleConfirmationExit}
       />
     </SafeAreaView>
   );

@@ -1,0 +1,103 @@
+import { BlurView } from "expo-blur";
+import { AlertCircle } from "lucide-react-native";
+import { Modal, Pressable, StyleSheet } from "react-native";
+import Animated from "react-native-reanimated";
+
+import { useModalAnimation } from "@/animations/hooks/useModalAnimation";
+import { colors } from "@/constants/colors";
+import { AppText } from "@/shared/components/AppText";
+
+interface ExitConfirmationModalViewProps {
+  visible: boolean;
+  onCancel: () => void;
+  onConfirm: () => void;
+}
+
+export function ExitConfirmationModalView({
+  visible,
+  onCancel,
+  onConfirm,
+}: ExitConfirmationModalViewProps) {
+  const { animatedStyle, close } = useModalAnimation({ visible });
+
+  function handleConfirmation() {
+    close(onConfirm);
+  }
+
+  function handleCancel() {
+    close(onCancel);
+  }
+
+  return (
+    <Modal visible={visible} transparent animationType="fade">
+      <BlurView style={styles.overlay} intensity={10} tint="dark">
+        <Animated.View style={[animatedStyle, styles.modalContainer]}>
+          <AlertCircle size={64} color={colors.semantic.warning} />
+          <AppText style={styles.title}>Sair do jogo?</AppText>
+          <AppText style={styles.message}>
+            Seu progresso atual será perdido.
+          </AppText>
+
+          <Pressable style={styles.button} onPress={handleCancel}>
+            <AppText style={styles.buttonText}>Continuar jogando</AppText>
+          </Pressable>
+
+          <Pressable style={[styles.button]} onPress={handleConfirmation}>
+            <AppText style={styles.buttonText}>Sair</AppText>
+          </Pressable>
+        </Animated.View>
+      </BlurView>
+    </Modal>
+  );
+}
+
+const styles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 24,
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+  },
+  modalContainer: {
+    width: "100%",
+    maxWidth: 400,
+    padding: 32,
+    alignItems: "center",
+    borderRadius: 24,
+    backgroundColor: colors.grayscale.gray500,
+    borderWidth: 1,
+    borderColor: colors.grayscale.gray300,
+    gap: 20,
+  },
+  titleContainer: {
+    gap: 8,
+  },
+  title: {
+    fontSize: 20,
+    fontFamily: "Baloo2_800ExtraBold",
+    textAlign: "center",
+  },
+  message: {
+    paddingHorizontal: 8,
+    fontSize: 16,
+    color: colors.grayscale.gray200,
+    textAlign: "center",
+    lineHeight: 24,
+  },
+  button: {
+    width: "100%",
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: colors.grayscale.gray300,
+  },
+  buttonText: {
+    fontSize: 16,
+    fontFamily: "Baloo2_800ExtraBold",
+    textAlign: "center",
+  },
+});

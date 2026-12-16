@@ -13,10 +13,6 @@ import { useGameStore } from "@/shared/stores/game.store";
 import { challengeTheme } from "@/shared/utils/challenge";
 import { createSequence } from "@/shared/utils/sequence.util";
 
-function handleGoBack() {
-  router.back();
-}
-
 export function useGameViewModel() {
   const {
     initGame,
@@ -27,6 +23,8 @@ export function useGameViewModel() {
     cards,
     resetGame,
     clearGame,
+    pauseGame,
+    resumeGame,
   } = useGameStore();
   const { entryAnimationType, setShouldAnimate, setEntryAnimationType } =
     useAnimationStore();
@@ -41,6 +39,8 @@ export function useGameViewModel() {
   }>();
 
   const selectedTheme = challengeTheme.find(({ id }) => id === themeId);
+
+  const [showExitModal, setShowExitModal] = useState(false);
 
   const handleCountdownComplete = useCallback(() => {
     setVisibleCountdown(false);
@@ -88,6 +88,27 @@ export function useGameViewModel() {
 
     router.replace("/(private)/home");
   }, []);
+
+  const handleOpenExitModal = useCallback(() => {
+    if (status === "playing") {
+      pauseGame();
+      setShowExitModal(true);
+    }
+  }, [pauseGame, status]);
+
+  const handleConfirmationExit = useCallback(() => {
+    setShowExitModal(false);
+    setVisibleCountdown(false);
+    setShowCards(false);
+    setShouldAnimate(false);
+    clearGame();
+    router.replace("/(private)/home");
+  }, [clearGame, setShouldAnimate]);
+
+  const handleCancelExit = useCallback(() => {
+    resumeGame();
+    setShowExitModal(false);
+  }, [resumeGame]);
 
   useEffect(() => {
     const theme = challengeTheme.find(({ id }) => id === themeId);
@@ -138,10 +159,13 @@ export function useGameViewModel() {
     visibleCountdown,
     showCards,
     visibleTimeoutModal,
-    handleGoBack,
     handleCountdownComplete,
     handleTryAgain,
     handleExit,
     handleGoHome,
+    handleOpenExitModal,
+    handleConfirmationExit,
+    handleCancelExit,
+    showExitModal,
   };
 }
