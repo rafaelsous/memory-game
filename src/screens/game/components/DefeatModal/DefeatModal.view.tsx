@@ -18,7 +18,11 @@ export function DefeatModalView({
   onTryAgain,
   onGoHome,
 }: DefeatModalViewProps) {
-  const { animatedStyle } = useModalAnimation({ visible });
+  const { animatedStyle, close } = useModalAnimation({ visible });
+
+  const handleTryAgain = () => {
+    close(onTryAgain);
+  };
 
   return (
     <Modal visible={visible} transparent animationType="fade">
@@ -37,7 +41,7 @@ export function DefeatModalView({
             </AppText>
           </View>
 
-          <Pressable style={styles.button} onPress={onTryAgain}>
+          <Pressable style={styles.button} onPress={handleTryAgain}>
             <AppText style={styles.buttonText}>Jogar novamente</AppText>
           </Pressable>
         </Animated.View>
