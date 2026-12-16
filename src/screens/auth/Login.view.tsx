@@ -4,7 +4,6 @@ import {
   Keyboard,
   KeyboardAvoidingView,
   StyleSheet,
-  Text,
   TextInput,
   TouchableOpacity,
   TouchableWithoutFeedback,
@@ -65,9 +64,9 @@ export function LoginView({
               <View style={styles.buttonGlow}>
                 <Animated.View style={handleSubmitPressAnimation.animatedStyle}>
                   <LinearGradient
-                    colors={gradients.primary}
+                    colors={gradients.colorful}
                     start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 2 }}
+                    end={{ x: 1, y: 0 }}
                     style={styles.buttonGradient}
                   >
                     <TouchableOpacity
@@ -77,7 +76,7 @@ export function LoginView({
                       onPressIn={handleSubmitPressAnimation.onPressIn}
                       onPressOut={handleSubmitPressAnimation.onPressOut}
                     >
-                      <Text style={styles.buttonText}>Entrar</Text>
+                      <AppText style={styles.buttonText}>Entrar</AppText>
                     </TouchableOpacity>
                   </LinearGradient>
                 </Animated.View>
@@ -147,7 +146,8 @@ const styles = StyleSheet.create({
     elevation: 15,
   },
   buttonGradient: {
-    borderRadius: 50,
+    width: "100%",
+    borderRadius: 999,
   },
   button: {
     paddingVertical: 16,
@@ -157,7 +157,6 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     fontSize: 16,
-    fontWeight: "bold",
-    color: colors.grayscale.gray700,
+    fontFamily: "Baloo2_800ExtraBold",
   },
 });

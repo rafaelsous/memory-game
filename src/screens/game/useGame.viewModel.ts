@@ -41,6 +41,7 @@ export function useGameViewModel() {
   const selectedTheme = challengeTheme.find(({ id }) => id === themeId);
 
   const [showExitModal, setShowExitModal] = useState(false);
+  const [showVictoryModal, setShowVictoryModal] = useState(false);
 
   const handleCountdownComplete = useCallback(() => {
     setVisibleCountdown(false);
@@ -72,10 +73,16 @@ export function useGameViewModel() {
   const handleTryAgain = useCallback(() => {
     setVisibleTimeoutModal(false);
     setVisibleCountdown(true);
+    setShowVictoryModal(false);
     setShowCards(false);
     setShouldAnimate(false);
     resetGame();
-  }, [resetGame, setShouldAnimate]);
+
+    createSequence()
+      .wait(300)
+      .do(() => setVisibleCountdown(true))
+      .run();
+  }, [resetGame, setVisibleCountdown, setShouldAnimate]);
 
   const handleExit = useCallback(() => {
     setVisibleTimeoutModal(false);
@@ -142,6 +149,7 @@ export function useGameViewModel() {
 
   useEffect(() => {
     if (status === "finished") {
+      setShowVictoryModal(true);
     }
 
     if (status !== "timeout") return;
@@ -167,5 +175,6 @@ export function useGameViewModel() {
     handleConfirmationExit,
     handleCancelExit,
     showExitModal,
+    showVictoryModal,
   };
 }

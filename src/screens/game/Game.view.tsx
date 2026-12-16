@@ -8,6 +8,7 @@ import { CountDownOverlay } from "./components/CountDownOverlay";
 import { DefeatModalView } from "./components/DefeatModal/DefeatModal.view";
 import { ExitConfirmationModalView } from "./components/ExitConfirmationModal/ExitConfirmationModal.view";
 import { GameHeaderView } from "./components/GameHeader/GameHeader.view";
+import { VictoryModalView } from "./components/VictoryModal/VictoryModal.view";
 import { useGameViewModel } from "./useGame.viewModel";
 
 export function GameView({
@@ -21,6 +22,7 @@ export function GameView({
   handleConfirmationExit,
   handleCancelExit,
   showExitModal,
+  showVictoryModal,
   visibleTimeoutModal,
 }: Readonly<ReturnType<typeof useGameViewModel>>) {
   return (
@@ -51,6 +53,12 @@ export function GameView({
         visible={showExitModal}
         onCancel={handleCancelExit}
         onConfirm={handleConfirmationExit}
+      />
+
+      <VictoryModalView
+        visible={showVictoryModal}
+        onPlayAgain={handleTryAgain}
+        onGoHistory={handleConfirmationExit}
       />
     </SafeAreaView>
   );
