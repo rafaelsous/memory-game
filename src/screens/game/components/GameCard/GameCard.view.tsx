@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   cardText: {
-    fontSize: 14,
+    fontSize: 16,
     color: colors.grayscale.gray100,
   },
 });

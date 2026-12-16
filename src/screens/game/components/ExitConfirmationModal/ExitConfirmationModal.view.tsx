@@ -32,7 +32,7 @@ export function ExitConfirmationModalView({
     <Modal visible={visible} transparent animationType="fade">
       <BlurView style={styles.overlay} intensity={10} tint="dark">
         <Animated.View style={[animatedStyle, styles.modalContainer]}>
-          <AlertCircle size={64} color={colors.semantic.warning} />
+          <AlertCircle size={48} color={colors.semantic.warning} />
           <AppText style={styles.title}>Sair do jogo?</AppText>
           <AppText style={styles.message}>
             Seu progresso atual será perdido.
@@ -68,25 +68,26 @@ const styles = StyleSheet.create({
     backgroundColor: colors.grayscale.gray500,
     borderWidth: 1,
     borderColor: colors.grayscale.gray300,
-    gap: 20,
+    gap: 24,
   },
   titleContainer: {
     gap: 8,
   },
   title: {
-    fontSize: 20,
+    fontSize: 24,
     fontFamily: "Baloo2_800ExtraBold",
     textAlign: "center",
   },
   message: {
     paddingHorizontal: 8,
-    fontSize: 16,
+    fontSize: 18,
     color: colors.grayscale.gray200,
     textAlign: "center",
     lineHeight: 24,
   },
   button: {
     width: "100%",
+    minHeight: 48,
     paddingVertical: 12,
     paddingHorizontal: 24,
     alignItems: "center",
@@ -96,7 +97,7 @@ const styles = StyleSheet.create({
     borderColor: colors.grayscale.gray300,
   },
   buttonText: {
-    fontSize: 16,
+    fontSize: 18,
     fontFamily: "Baloo2_800ExtraBold",
     textAlign: "center",
   },

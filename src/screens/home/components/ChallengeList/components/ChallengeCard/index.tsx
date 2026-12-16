@@ -43,7 +43,7 @@ export function ChallengeCard({
               { backgroundColor: challenge.arrowColor },
             ]}
           >
-            <ArrowRight size={20} color={colors.grayscale.gray700} />
+            <ArrowRight size={24} color={colors.grayscale.gray700} />
           </View>
         </View>
       </LinearGradient>
@@ -59,20 +59,20 @@ const styles = StyleSheet.create({
     borderColor: colors.grayscale.gray300,
   },
   content: {
-    padding: 20,
+    padding: 24,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
   },
   title: {
     maxWidth: "50%",
-    fontSize: 18,
+    fontSize: 20,
     fontFamily: "Baloo2_800ExtraBold",
     color: colors.grayscale.gray100,
   },
   arrowButton: {
-    width: 40,
-    height: 40,
+    width: 48,
+    height: 48,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: "50%",

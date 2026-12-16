@@ -7,6 +7,7 @@ import { useModalAnimation } from "@/animations/hooks/useModalAnimation";
 import { usePressAnimation } from "@/animations/hooks/usePressAnimation";
 import { colors, gradients } from "@/constants/colors";
 import { AppText } from "@/shared/components/AppText";
+import { useGameStore } from "@/shared/stores/game.store";
 import { LinearGradient } from "expo-linear-gradient";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -33,6 +34,11 @@ export function VictoryModalView({
     onPressOut: historyPressOut,
   } = usePressAnimation();
   const { animatedStyle, close } = useModalAnimation({ visible });
+  const { elapsedTimeInSeconds } = useGameStore();
+
+  const minutes = Math.floor(elapsedTimeInSeconds / 60);
+  const seconds = elapsedTimeInSeconds % 60;
+  const formattedTime = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 
   const handlePlayAgain = () => {
     close(onPlayAgain);
@@ -46,11 +52,13 @@ export function VictoryModalView({
     <Modal visible={visible} transparent>
       <BlurView style={styles.overlay} intensity={10}>
         <Animated.View style={[styles.modalContainer, animatedStyle]}>
-          <Trophy size={32} color={colors.accent.lightPurple} />
+          <Trophy size={40} color={colors.accent.lightPurple} />
 
           <AppText style={styles.title}>Parabéns!</AppText>
           <AppText style={styles.message}>
-            Você concluiu o desafio em {} e conseguiu seu {} melhor resultado
+            Você concluiu o desafio em{" "}
+            <AppText style={styles.time}>{formattedTime}</AppText> e conseguiu
+            seu <AppText style={styles.ranking}>{2}°</AppText> melhor resultado
           </AppText>
 
           <View style={styles.buttonGlow}>
@@ -104,22 +112,30 @@ const styles = StyleSheet.create({
     backgroundColor: colors.grayscale.gray500,
     borderWidth: 1,
     borderColor: colors.grayscale.gray300,
-    gap: 20,
+    gap: 24,
   },
   titleContainer: {
     gap: 8,
   },
   title: {
-    fontSize: 20,
+    fontSize: 24,
     fontFamily: "Baloo2_800ExtraBold",
     textAlign: "center",
   },
   message: {
     paddingHorizontal: 8,
-    fontSize: 16,
+    fontSize: 18,
     color: colors.grayscale.gray200,
     textAlign: "center",
     lineHeight: 24,
+  },
+  time: {
+    fontFamily: "Baloo2_800ExtraBold",
+    color: colors.grayscale.gray200,
+  },
+  ranking: {
+    fontFamily: "Baloo2_800ExtraBold",
+    color: colors.grayscale.gray200,
   },
   buttonGlow: {
     width: "100%",
@@ -139,6 +155,7 @@ const styles = StyleSheet.create({
   },
   button: {
     width: "100%",
+    minHeight: 48,
     paddingVertical: 12,
     paddingHorizontal: 24,
     alignItems: "center",
@@ -148,18 +165,19 @@ const styles = StyleSheet.create({
     borderColor: colors.grayscale.gray300,
   },
   buttonText: {
-    fontSize: 16,
+    fontSize: 18,
     fontFamily: "Baloo2_800ExtraBold",
     textAlign: "center",
   },
   secondaryButton: {
     width: "100%",
+    minHeight: 48,
     alignItems: "center",
     justifyContent: "center",
     padding: 12,
   },
   secondaryButtonText: {
-    fontSize: 16,
+    fontSize: 18,
     fontFamily: "Baloo2_800ExtraBold",
     color: colors.accent.lightPurple,
     textAlign: "center",

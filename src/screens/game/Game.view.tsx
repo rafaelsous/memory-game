@@ -75,12 +75,12 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   title: {
-    fontSize: 20,
+    fontSize: 24,
     fontFamily: "Baloo2_800ExtraBold",
     color: colors.grayscale.gray100,
   },
   subtitle: {
-    fontSize: 16,
+    fontSize: 18,
     color: colors.grayscale.gray200,
   },
 });

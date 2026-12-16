@@ -24,10 +24,10 @@ export function DifficultyIconView(props: Readonly<DifficultyIconViewProps>) {
 
 const styles = StyleSheet.create({
   container: {
-    height: 16,
+    height: 20,
     flexDirection: "row",
     alignItems: "flex-end",
-    gap: 2,
+    gap: 4,
   },
   bar: {
     width: 4,

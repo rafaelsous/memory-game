@@ -33,7 +33,7 @@ export function DifficultySelectorView({
         <AppText style={styles.headerText}>Dificuldade</AppText>
 
         <Animated.View style={[styles.timeIndicator, timeAnimatedStyle]}>
-          <Clock4 size={16} color={colors.feedback.info} />
+          <Clock4 size={20} color={colors.feedback.info} />
           <AppText style={styles.timeIndicatorText}>
             {difficultyConfig.estimedTime}
           </AppText>
@@ -67,12 +67,12 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   headerText: {
-    fontSize: 16,
+    fontSize: 18,
     color: colors.grayscale.gray200,
   },
   timeIndicator: {
-    paddingVertical: 4,
-    paddingHorizontal: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   timeIndicatorText: {
-    fontSize: 16,
+    fontSize: 18,
   },
   difficultyTabs: {
     padding: 4,

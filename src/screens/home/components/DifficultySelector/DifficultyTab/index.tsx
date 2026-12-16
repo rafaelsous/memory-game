@@ -52,7 +52,8 @@ export function DifficultyTab({
 
 const styles = StyleSheet.create({
   difficultyTab: {
-    paddingVertical: 8,
+    minHeight: 44,
+    paddingVertical: 10,
     flex: 1,
     flexDirection: "row",
     alignItems: "baseline",
@@ -62,7 +63,7 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   difficultyLabel: {
-    fontSize: 16,
+    fontSize: 18,
     color: colors.grayscale.gray100,
   },
   difficultyBadge: {

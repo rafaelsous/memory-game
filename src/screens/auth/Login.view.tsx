@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     color: colors.grayscale.gray100,
   },
   subtitle: {
-    fontSize: 16,
+    fontSize: 18,
     color: colors.grayscale.gray200,
   },
   formContainer: {
@@ -127,9 +127,10 @@ const styles = StyleSheet.create({
   },
   input: {
     width: "100%",
+    minHeight: 52,
     paddingVertical: 16,
     paddingHorizontal: 24,
-    fontSize: 16,
+    fontSize: 18,
     color: colors.grayscale.white,
     backgroundColor: colors.grayscale.gray500,
     borderWidth: 1,
@@ -150,13 +151,14 @@ const styles = StyleSheet.create({
     borderRadius: 999,
   },
   button: {
+    minHeight: 48,
     paddingVertical: 16,
     paddingHorizontal: 24,
     alignItems: "center",
     justifyContent: "center",
   },
   buttonText: {
-    fontSize: 16,
+    fontSize: 18,
     fontFamily: "Baloo2_800ExtraBold",
   },
 });

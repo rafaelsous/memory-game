@@ -29,10 +29,10 @@ export function DefeatModalView({
       <BlurView style={styles.overlay} intensity={10} tint="dark">
         <Animated.View style={[animatedStyle, styles.modalContainer]}>
           <Pressable style={styles.closeButton} onPress={onGoHome}>
-            <X size={20} color={colors.grayscale.white} />
+            <X size={24} color={colors.grayscale.white} />
           </Pressable>
 
-          <Clock size={32} color={colors.feedback.danger} />
+          <Clock size={40} color={colors.feedback.danger} />
 
           <View style={styles.titleContainer}>
             <AppText style={styles.title}>Ops, seu tempo acabou!</AppText>
@@ -67,30 +67,35 @@ const styles = StyleSheet.create({
     backgroundColor: colors.grayscale.gray500,
     borderWidth: 1,
     borderColor: colors.grayscale.gray300,
-    gap: 20,
+    gap: 24,
   },
   closeButton: {
     position: "absolute",
+    width: 48,
+    height: 48,
     top: 22,
     right: 22,
+    alignItems: "center",
+    justifyContent: "center",
   },
   titleContainer: {
     gap: 8,
   },
   title: {
-    fontSize: 20,
+    fontSize: 24,
     fontFamily: "Baloo2_800ExtraBold",
     textAlign: "center",
   },
   message: {
     paddingHorizontal: 8,
-    fontSize: 16,
+    fontSize: 18,
     color: colors.grayscale.gray200,
     textAlign: "center",
     lineHeight: 24,
   },
   button: {
     width: "100%",
+    minHeight: 48,
     paddingVertical: 12,
     paddingHorizontal: 24,
     alignItems: "center",
@@ -100,7 +105,7 @@ const styles = StyleSheet.create({
     borderColor: colors.grayscale.gray300,
   },
   buttonText: {
-    fontSize: 16,
+    fontSize: 18,
     fontFamily: "Baloo2_800ExtraBold",
     textAlign: "center",
   },

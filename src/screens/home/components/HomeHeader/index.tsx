@@ -13,6 +13,7 @@ export function HomeHeader() {
   const { user } = useAuthStore();
   const pressAnimatedStyle = usePressAnimation({
     scaleActive: 0.8,
+    width: 48,
   });
 
   return (
@@ -24,13 +25,13 @@ export function HomeHeader() {
         </AppText>
       </View>
 
-      <View style={{ width: 40 }}>
+      <View style={{ width: 48 }}>
         <AnimatedPressable
           style={[styles.button, pressAnimatedStyle.animatedStyle]}
           onPressIn={pressAnimatedStyle.onPressIn}
           onPressOut={pressAnimatedStyle.onPressOut}
         >
-          <Trophy size={20} color={colors.accent.lightPurple} />
+          <Trophy size={24} color={colors.accent.lightPurple} />
         </AnimatedPressable>
       </View>
     </View>
@@ -48,18 +49,18 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   title: {
-    fontSize: 20,
+    fontSize: 24,
     fontFamily: "Baloo2_700Bold",
   },
   subtitle: {
-    fontSize: 16,
+    fontSize: 18,
     color: colors.grayscale.gray200,
-    lineHeight: 20,
+    lineHeight: 24,
   },
   button: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: colors.grayscale.gray500,

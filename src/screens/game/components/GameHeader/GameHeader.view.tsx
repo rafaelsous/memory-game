@@ -21,7 +21,7 @@ export function GameHeaderView({ onGoBack }: Readonly<GameHeaderViewProps>) {
   } = useGameHeaderViewModel();
   const { animatedStyle, onPressIn, onPressOut } = usePressAnimation({
     scaleActive: 0.95,
-    width: 40,
+    width: 48,
   });
 
   return (
@@ -32,12 +32,12 @@ export function GameHeaderView({ onGoBack }: Readonly<GameHeaderViewProps>) {
         onPressIn={onPressIn}
         onPressOut={onPressOut}
       >
-        <ArrowLeft size={20} color={colors.grayscale.gray100} />
+        <ArrowLeft size={24} color={colors.grayscale.gray100} />
       </AnimatedPressable>
 
       <Animated.View style={[styles.countdown, countdownAnimatedStyle]}>
         <Clock4
-          size={16}
+          size={20}
           color={isCriticalTime ? colors.feedback.danger : colors.feedback.info}
         />
 
@@ -61,8 +61,8 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   backButton: {
-    width: 40,
-    height: 40,
+    width: 48,
+    height: 48,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: colors.grayscale.gray450,
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     borderColor: colors.grayscale.gray300,
   },
   countdown: {
-    width: 100,
+    width: 112,
     paddingHorizontal: 16,
     paddingVertical: 8,
     flexDirection: "row",
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     borderColor: colors.grayscale.gray300,
   },
   countdownText: {
-    fontSize: 16,
+    fontSize: 18,
     color: colors.feedback.info,
   },
   countdownTextCriticalTime: {
