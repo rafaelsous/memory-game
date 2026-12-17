@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { Dimensions, View } from "react-native";
-import {
+import { Dimensions, StyleProp, StyleSheet, ViewStyle } from "react-native";
+import Animated, {
   Easing,
   interpolate,
   useAnimatedStyle,
@@ -9,17 +9,40 @@ import {
   withTiming,
 } from "react-native-reanimated";
 
+export type ConfettiShapeType = "circle" | "square" | "rectangle";
+
 interface ConfettiPieceProps {
   color: string;
   startX: number;
   delay: number;
   duration: number;
   size: number;
-  shape: "circle" | "square" | "rectangle";
+  shape: ConfettiShapeType;
   swingDirection: number;
   swingAmount: number;
   rotationSpeed: number;
 }
+
+const confettiShapeStyle: (
+  size: number,
+  shape: ConfettiShapeType,
+) => StyleProp<ViewStyle> | undefined = (size, shape) => {
+  const shapeStyles = {
+    circle: {
+      borderRadius: size / 2,
+    },
+    rectangle: {
+      width: size * 0.4,
+      height: size,
+    },
+    square: {
+      width: size,
+      height: size,
+    },
+  };
+
+  return shapeStyles[shape];
+};
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 
@@ -68,5 +91,16 @@ export function ConfettiPiece({
     };
   });
 
-  return <View />;
+  return (
+    <Animated.View
+      style={[styles.piece, animatedStyle, confettiShapeStyle(size, shape)]}
+    />
+  );
 }
+
+const styles = StyleSheet.create({
+  piece: {
+    position: "absolute",
+    top: 0,
+  },
+});
