@@ -5,6 +5,7 @@ import { Baloo2_700Bold } from "@expo-google-fonts/baloo-2/700Bold";
 import { Baloo2_800ExtraBold } from "@expo-google-fonts/baloo-2/800ExtraBold";
 import { useFonts } from "@expo-google-fonts/baloo-2/useFonts";
 import { Stack } from "expo-router";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 export default function RootLayout() {
   let [fontsLoaded] = useFonts({
@@ -16,10 +17,12 @@ export default function RootLayout() {
   });
 
   return fontsLoaded ? (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(public)" />
-      <Stack.Screen name="(private)" />
-      <Stack.Screen name="index" />
-    </Stack>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(public)" />
+        <Stack.Screen name="(private)" />
+        <Stack.Screen name="index" />
+      </Stack>
+    </GestureHandlerRootView>
   ) : null;
 }
