@@ -2,8 +2,8 @@ import { FlatList, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { colors } from "@/constants/colors";
+import { AnimatedHistoryCardView } from "./components/AnimatedHistoryCard/AnimatedHistoryCard.view";
 import { ListHeaderView } from "./components/ListHeader/ListHeader.view";
-import { MatchHistoryCardView } from "./components/MatchHistoryCard/MatchHistoryCard.view";
 import { useHistoryViewModel } from "./useHistory.viewModel";
 
 export default function HistoryView({
@@ -17,9 +17,15 @@ export default function HistoryView({
         <FlatList
           data={matches}
           keyExtractor={({ id }) => `match-${id}`}
-          renderItem={({ item }) => <MatchHistoryCardView match={item} />}
+          renderItem={({ item, index }) => (
+            <AnimatedHistoryCardView index={index} match={item} />
+          )}
           style={{ width: "100%" }}
-          contentContainerStyle={{ gap: 16 }}
+          contentContainerStyle={{
+            paddingHorizontal: 24,
+            paddingBottom: 64,
+            gap: 16,
+          }}
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={() => (
             <ListHeaderView
@@ -47,8 +53,6 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     flex: 1,
-    paddingHorizontal: 24,
-    paddingBottom: 24,
     alignItems: "center",
     justifyContent: "center",
   },
