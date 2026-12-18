@@ -52,7 +52,7 @@ export const createConfettiPiece = (
     delay: isBurst ? Math.random() * 400 : 0,
     duration: isBurst
       ? 3500 + Math.random() * 1000
-      : 4500 * Math.random() * 1500,
+      : 4500 + Math.random() * 1500,
     shape: CONFETTI_SHAPES[Math.floor(Math.random() * CONFETTI_SHAPES.length)],
     size: 8 + Math.random() * 6,
     swingDirection,

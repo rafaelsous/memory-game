@@ -7,6 +7,7 @@ import { useModalAnimation } from "@/animations/hooks/useModalAnimation";
 import { usePressAnimation } from "@/animations/hooks/usePressAnimation";
 import { colors, gradients } from "@/constants/colors";
 import { AppText } from "@/shared/components/AppText";
+import { ConfettiEffectView } from "@/shared/components/ConfettiEffect/ConfettiEffect.view";
 import { useGameStore } from "@/shared/stores/game.store";
 import { LinearGradient } from "expo-linear-gradient";
 
@@ -51,6 +52,8 @@ export function VictoryModalView({
   return (
     <Modal visible={visible} transparent>
       <BlurView style={styles.overlay} intensity={10}>
+        <ConfettiEffectView active={visible} />
+
         <Animated.View style={[styles.modalContainer, animatedStyle]}>
           <Trophy size={40} color={colors.accent.lightPurple} />
 

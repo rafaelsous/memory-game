@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { ConfettiConfig, createConfettiPiece } from "@/shared/utils/confetti";
+import { ConfettiPiece } from "../Confetti/ConfettiPiece";
 
 interface ConfettiEffectProps {
   active: boolean;
@@ -10,7 +11,7 @@ interface ConfettiEffectProps {
   continuousInterval?: number;
 }
 
-export function ConfettiEffect({
+export function ConfettiEffectView({
   active,
   burstCount = 40,
   continuousCount = 2,
@@ -79,5 +80,34 @@ export function ConfettiEffect({
     };
   }, [active, cleanup, continuousCount, continuousInterval, burstCount]);
 
-  return <View />;
+  if (!active && pieces.length === 0) {
+    return null;
+  }
+
+  return (
+    <View style={styles.container} pointerEvents="none">
+      {pieces.map((confetti) => (
+        <ConfettiPiece
+          key={confetti.id}
+          color={confetti.color}
+          delay={confetti.delay}
+          duration={confetti.duration}
+          size={confetti.size}
+          shape={confetti.shape}
+          startX={confetti.startX}
+          swingDirection={confetti.swingDirection}
+          swingAmount={confetti.swingAmount}
+          rotationSpeed={confetti.rotationSpeed}
+        />
+      ))}
+    </View>
+  );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    ...StyleSheet.absoluteFill,
+    overflow: "hidden",
+    zIndex: 1000,
+  },
+});

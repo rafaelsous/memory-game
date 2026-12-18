@@ -1,5 +1,5 @@
 import { ConfettiShapeType } from "@/shared/utils/confetti";
-import { useEffect } from "react";
+import { memo, useEffect } from "react";
 import { Dimensions, StyleProp, StyleSheet, ViewStyle } from "react-native";
 import Animated, {
   Easing,
@@ -32,7 +32,7 @@ const confettiShapeStyle: (
     },
     rectangle: {
       width: size * 0.4,
-      height: size,
+      height: size * 0.4,
     },
     square: {
       width: size,
@@ -45,7 +45,7 @@ const confettiShapeStyle: (
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 
-export function ConfettiPiece({
+export function ConfettiPieceComponent({
   color,
   startX,
   delay,
@@ -92,10 +92,17 @@ export function ConfettiPiece({
 
   return (
     <Animated.View
-      style={[styles.piece, animatedStyle, confettiShapeStyle(size, shape)]}
+      style={[
+        styles.piece,
+        animatedStyle,
+        confettiShapeStyle(size, shape),
+        { left: startX, backgroundColor: color, width: size, height: size },
+      ]}
     />
   );
 }
+
+export const ConfettiPiece = memo(ConfettiPieceComponent);
 
 const styles = StyleSheet.create({
   piece: {
