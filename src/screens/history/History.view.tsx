@@ -8,7 +8,9 @@ import { AppText } from "@/shared/components/AppText";
 import { useHistoryViewModel } from "./useHistory.viewModel";
 
 export default function HistoryView({
-  scores,
+  matches,
+  totalMatches,
+  averageTime,
 }: Readonly<ReturnType<typeof useHistoryViewModel>>) {
   return (
     <SafeAreaView style={styles.container}>
@@ -25,8 +27,8 @@ export default function HistoryView({
 
       <View style={styles.contentContainer}>
         <FlatList
-          data={scores}
-          keyExtractor={({ id }) => `score-${id}`}
+          data={matches}
+          keyExtractor={({ id }) => `match-${id}`}
           renderItem={({ item }) => (
             <View
               style={{
@@ -73,6 +75,11 @@ const styles = StyleSheet.create({
     borderRadius: 20,
   },
   title: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    top: 60,
+    textAlign: "center",
     fontSize: 20,
     fontFamily: "Baloo2_700Bold",
     color: colors.grayscale.gray100,
