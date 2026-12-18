@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 
-import { ConfettiConfig } from "@/shared/utils/confetti";
+import { ConfettiConfig, createConfettiPiece } from "@/shared/utils/confetti";
 
 interface ConfettiEffectProps {
   active: boolean;
@@ -32,10 +32,22 @@ export function ConfettiEffect({
 
   useEffect(() => {
     if (active) {
-      // Burst confetti pieces
+      intervalRef.current = setInterval(() => {
+        const newPieces: ConfettiConfig[] = Array.from(
+          { length: continuousCount },
+          () => {
+            idCounterRef.current += 1;
+
+            return createConfettiPiece(idCounterRef.current, false);
+          },
+        );
+
+        setPieces((prevPieces) => [...prevPieces, ...newPieces]);
+      }, continuousInterval);
+
       cleanupRef.current = setInterval(cleanup, 2000);
     }
-  }, [active, cleanup]);
+  }, [active, cleanup, continuousCount, continuousInterval]);
 
   return <View />;
 }
