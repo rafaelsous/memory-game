@@ -118,6 +118,11 @@ export function useGameViewModel() {
     router.replace("/(private)/home");
   }, [clearGame, setShouldAnimate]);
 
+  const handleGoHistory = useCallback(() => {
+    clearGame();
+    router.replace("/(private)/history");
+  }, [clearGame]);
+
   const handleCancelExit = useCallback(() => {
     resumeGame();
     setShowExitModal(false);
@@ -187,6 +192,7 @@ export function useGameViewModel() {
     handleGoHome,
     handleOpenExitModal,
     handleConfirmationExit,
+    handleGoHistory,
     handleCancelExit,
     showExitModal,
     showVictoryModal,

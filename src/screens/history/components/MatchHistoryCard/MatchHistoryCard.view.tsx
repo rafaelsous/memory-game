@@ -20,12 +20,12 @@ export function MatchHistoryCardView({ match }: MatchHistoryCardViewProps) {
 
       <View style={styles.footer}>
         <View style={styles.infoBadge}>
-          <Calendar size={16} color={colors.grayscale.gray300} />
+          <Calendar size={20} color={colors.grayscale.gray300} />
           <AppText style={styles.infoBadgeText}>{match.date}</AppText>
         </View>
 
         <View style={styles.infoBadge}>
-          <Clock size={16} color={colors.grayscale.gray300} />
+          <Clock size={20} color={colors.grayscale.gray300} />
           <AppText style={styles.infoBadgeText}>{match.time}</AppText>
         </View>
 
@@ -45,11 +45,11 @@ export function MatchHistoryCardView({ match }: MatchHistoryCardViewProps) {
 const styles = StyleSheet.create({
   container: {
     padding: 24,
-    gap: 20,
+    gap: 16,
     marginBottom: 8,
     backgroundColor: colors.grayscale.gray450,
     borderWidth: 1,
-    borderColor: colors.grayscale.gray400,
+    borderColor: colors.grayscale.gray300,
     borderRadius: 20,
   },
   header: {
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
   },
   title: {
     width: "60%",
-    fontSize: 16,
+    fontSize: 18,
     fontFamily: "Baloo2_800ExtraBold",
     color: colors.grayscale.gray100,
   },
@@ -74,17 +74,20 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   infoBadge: {
-    height: 32,
+    minHeight: 40,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 12,
     paddingVertical: 8,
-    backgroundColor: colors.grayscale.gray400,
+    backgroundColor: colors.grayscale.gray500,
+    borderWidth: 1,
+    borderColor: colors.grayscale.gray300,
     borderRadius: 8,
     gap: 8,
   },
   infoBadgeText: {
+    fontSize: 16,
     fontFamily: "Baloo2_500Medium",
     color: colors.grayscale.gray200,
     lineHeight: 20,

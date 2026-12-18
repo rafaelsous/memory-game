@@ -20,6 +20,7 @@ export function GameView({
   handleCountdownComplete,
   handleOpenExitModal,
   handleConfirmationExit,
+  handleGoHistory,
   handleCancelExit,
   showExitModal,
   showVictoryModal,
@@ -58,7 +59,7 @@ export function GameView({
       <VictoryModalView
         visible={showVictoryModal}
         onPlayAgain={handleTryAgain}
-        onGoHistory={handleConfirmationExit}
+        onGoHistory={handleGoHistory}
       />
     </SafeAreaView>
   );
