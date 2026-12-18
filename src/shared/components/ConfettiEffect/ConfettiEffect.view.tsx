@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 
 import { ConfettiConfig } from "@/shared/utils/confetti";
@@ -21,6 +21,21 @@ export function ConfettiEffect({
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const cleanupRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const idCounterRef = useRef(0);
+
+  const cleanup = useCallback(() => {
+    const now = Date.now();
+    const maxLifetime = 6000; // Maximum lifetime of confetti pieces in milliseconds
+    setPieces((prevPieces) =>
+      prevPieces.filter((piece) => now - piece.createdAt < maxLifetime),
+    );
+  }, []);
+
+  useEffect(() => {
+    if (active) {
+      // Burst confetti pieces
+      cleanupRef.current = setInterval(cleanup, 2000);
+    }
+  }, [active, cleanup]);
 
   return <View />;
 }
