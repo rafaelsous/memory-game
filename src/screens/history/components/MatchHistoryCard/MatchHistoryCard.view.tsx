@@ -13,24 +13,23 @@ interface MatchHistoryCardViewProps {
 export function MatchHistoryCardView({ match }: MatchHistoryCardViewProps) {
   return (
     <View style={styles.container}>
-      <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <AppText>{match.category}</AppText>
-        <AppText>{match.position}°</AppText>
+      <View style={styles.header}>
+        <AppText style={styles.title}>{match.category}</AppText>
+        <AppText style={styles.position}>{match.position}°</AppText>
       </View>
 
-      <View>
-        <View>
+      <View style={styles.footer}>
+        <View style={styles.infoBadge}>
           <Calendar size={16} color={colors.grayscale.gray300} />
-          <AppText>{match.date}</AppText>
+          <AppText style={styles.infoBadgeText}>{match.date}</AppText>
         </View>
 
-        <View>
+        <View style={styles.infoBadge}>
           <Clock size={16} color={colors.grayscale.gray300} />
-          <AppText>{match.time}</AppText>
+          <AppText style={styles.infoBadgeText}>{match.time}</AppText>
         </View>
 
-        <View>
-          <Clock size={16} color={colors.grayscale.gray300} />
+        <View style={styles.infoBadge}>
           <DifficultyIconView
             difficulty={match.difficulty}
             inactiveColor={colors.grayscale.gray200}
@@ -52,5 +51,42 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.grayscale.gray400,
     borderRadius: 20,
+  },
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  title: {
+    width: "60%",
+    fontSize: 16,
+    fontFamily: "Baloo2_800ExtraBold",
+    color: colors.grayscale.gray100,
+  },
+  position: {
+    fontSize: 24,
+    fontFamily: "Baloo2_800ExtraBold",
+    color: colors.accent.cyan,
+  },
+  footer: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
+  infoBadge: {
+    height: 32,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    backgroundColor: colors.grayscale.gray400,
+    borderRadius: 8,
+    gap: 8,
+  },
+  infoBadgeText: {
+    fontFamily: "Baloo2_500Medium",
+    color: colors.grayscale.gray200,
+    lineHeight: 20,
   },
 });
