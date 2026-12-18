@@ -9,6 +9,7 @@ export interface GameStore {
   category: string;
   difficulty: Difficulty;
   date: Date;
+  time: number;
 }
 
 interface RankingStore {
@@ -16,6 +17,12 @@ interface RankingStore {
   addScore: (score: Omit<GameStore, "id" | "date">) => void;
   deleteScore: (id: string) => void;
 }
+
+const difficultyWeight: Record<Difficulty, number> = {
+  Fácil: 1,
+  Médio: 2,
+  Difícil: 3,
+};
 
 export const useRankingStore = create<RankingStore>()(
   persist(
@@ -29,7 +36,14 @@ export const useRankingStore = create<RankingStore>()(
         };
 
         set((state) => ({
-          scores: [...state.scores, score],
+          scores: [...state.scores, score].sort((a, b) => {
+            const diffA = difficultyWeight[a.difficulty] || 0;
+            const diffB = difficultyWeight[b.difficulty];
+
+            if (diffA !== diffB) return diffB - diffA;
+
+            return a.time - b.time;
+          }),
         }));
       },
       deleteScore: () => {},
