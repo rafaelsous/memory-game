@@ -25,7 +25,7 @@ export const CONFETTI_SHAPES: ConfettiShapeType[] = [
   "rectangle",
 ];
 
-interface ConfettiConfig {
+export interface ConfettiConfig {
   id: number;
   size: number;
   color: string;
