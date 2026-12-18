@@ -1,5 +1,6 @@
 import { Difficulty } from "@/shared/interfaces/difficulty";
 import { useRankingStore } from "@/shared/stores/ranking.store";
+import { format } from "date-fns";
 
 const formatTime = (timeInSeconds: number): string => {
   const minutes = Math.floor(timeInSeconds / 60);
@@ -14,6 +15,7 @@ export interface FormattedMatch {
   difficulty: Difficulty;
   time: string;
   position: number;
+  date: string;
 }
 
 export function useHistoryViewModel() {
@@ -25,6 +27,7 @@ export function useHistoryViewModel() {
     difficulty: score.difficulty,
     time: formatTime(score.time),
     position: index + 1,
+    date: format(score.date, "dd/MM/yy"),
   }));
 
   const totalMatches = matches.length;

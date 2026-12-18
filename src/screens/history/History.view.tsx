@@ -1,10 +1,11 @@
 import { router } from "expo-router";
 import { ArrowLeft } from "lucide-react-native";
-import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { FlatList, Pressable, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { colors } from "@/constants/colors";
 import { AppText } from "@/shared/components/AppText";
+import { MatchHistoryCardView } from "./components/MatchHistoryCard/MatchHistoryCard.view";
 import { useHistoryViewModel } from "./useHistory.viewModel";
 
 export default function HistoryView({
@@ -29,22 +30,10 @@ export default function HistoryView({
         <FlatList
           data={matches}
           keyExtractor={({ id }) => `match-${id}`}
-          renderItem={({ item }) => (
-            <View
-              style={{
-                backgroundColor: colors.grayscale.gray600,
-                padding: 16,
-                marginBottom: 8,
-                borderWidth: 1,
-                borderColor: colors.grayscale.gray500,
-                borderRadius: 16,
-              }}
-            >
-              <Text style={{ color: colors.grayscale.gray100, fontSize: 16 }}>
-                {item.category}: {item.time}
-              </Text>
-            </View>
-          )}
+          renderItem={({ item }) => <MatchHistoryCardView match={item} />}
+          style={{ width: "100%" }}
+          contentContainerStyle={{ gap: 12 }}
+          showsVerticalScrollIndicator={false}
         />
       </View>
     </SafeAreaView>
