@@ -1,4 +1,4 @@
-import { Dimensions } from "react-native";
+import { Dimensions, LayoutChangeEvent } from "react-native";
 import { usePanGesture } from "react-native-gesture-handler";
 import {
   interpolate,
@@ -19,8 +19,14 @@ const VELOCITY_THRESHOLD = -500;
 export function useSwipeToDelete({ onDelete }: UseSwipeToDeleteProps) {
   const translateX = useSharedValue(0);
   const velocityX = useSharedValue(0);
-  const itemHeight = useSharedValue(60);
+  const itemHeight = useSharedValue(0);
   const isDeleting = useSharedValue(false);
+
+  const onLayout = (event: LayoutChangeEvent) => {
+    if (!isDeleting.value) {
+      itemHeight.value = event.nativeEvent.layout.height;
+    }
+  };
 
   const panGesture = usePanGesture({
     activeOffsetX: -10,
@@ -72,6 +78,7 @@ export function useSwipeToDelete({ onDelete }: UseSwipeToDeleteProps) {
   return {
     containerAnimatedStyle,
     deleteIconAnimatedStyle,
+    onLayout,
     panGesture,
     cardAnimatedStyle,
   };

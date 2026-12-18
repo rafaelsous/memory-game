@@ -6,6 +6,12 @@ import { DifficultyIconView } from "@/screens/home/components/DifficultySelector
 import { AppText } from "@/shared/components/AppText";
 import { FormattedMatch } from "../../useHistory.viewModel";
 
+const positionColors = [
+  colors.ranking.gold,
+  colors.ranking.silver,
+  colors.ranking.bronze,
+];
+
 interface MatchHistoryCardViewProps {
   match: FormattedMatch;
 }
@@ -15,7 +21,15 @@ export function MatchHistoryCardView({ match }: MatchHistoryCardViewProps) {
     <View style={styles.container}>
       <View style={styles.header}>
         <AppText style={styles.title}>{match.category}</AppText>
-        <AppText style={styles.position}>{match.position}°</AppText>
+        <AppText
+          style={{
+            ...styles.position,
+            color:
+              positionColors[match.position - 1] ?? colors.grayscale.gray300,
+          }}
+        >
+          {match.position}°
+        </AppText>
       </View>
 
       <View style={styles.footer}>
@@ -46,7 +60,6 @@ const styles = StyleSheet.create({
   container: {
     padding: 24,
     gap: 16,
-    marginBottom: 8,
     backgroundColor: colors.grayscale.gray450,
     borderWidth: 1,
     borderColor: colors.grayscale.gray300,
