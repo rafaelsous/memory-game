@@ -3,13 +3,15 @@ import { useCallback, useEffect, useState } from "react";
 
 import { CardEntryAnimationType } from "@/animations/config/animation.config";
 import { useAnimationStore } from "@/animations/store/animation.store";
+import { useGameStore } from "@/shared/stores/game.store";
+import { useRankingStore } from "@/shared/stores/ranking.store";
+
 import {
   getEntryAnimationDuration,
   getFallAnimationDuration,
 } from "@/animations/utils/animation.utils";
 import { difficultyConfigs } from "@/shared/interfaces/challenge";
 import { Difficulty } from "@/shared/interfaces/difficulty";
-import { useGameStore } from "@/shared/stores/game.store";
 import { challengeTheme } from "@/shared/utils/challenge";
 import { createSequence } from "@/shared/utils/sequence.util";
 
@@ -25,9 +27,13 @@ export function useGameViewModel() {
     clearGame,
     pauseGame,
     resumeGame,
+    elapsedTimeInSeconds,
+    challenge,
   } = useGameStore();
   const { entryAnimationType, setShouldAnimate, setEntryAnimationType } =
     useAnimationStore();
+  const { scores, addScore, deleteScore } = useRankingStore();
+
   const [visibleCountdown, setVisibleCountdown] = useState(true);
   const [showCards, setShowCards] = useState(false);
 
@@ -150,6 +156,14 @@ export function useGameViewModel() {
   useEffect(() => {
     if (status === "finished") {
       setShowVictoryModal(true);
+
+      if (challenge) {
+        addScore({
+          category: challenge.title,
+          difficulty: challenge.difficulty,
+          time: elapsedTimeInSeconds,
+        });
+      }
     }
 
     if (status !== "timeout") return;
@@ -160,7 +174,7 @@ export function useGameViewModel() {
     );
 
     return () => clearTimeout(timeoutId);
-  }, [status]);
+  }, [status, challenge, elapsedTimeInSeconds, addScore]);
 
   return {
     selectedTheme,
