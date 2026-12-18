@@ -6,6 +6,7 @@ import { usePressAnimation } from "@/animations/hooks/usePressAnimation";
 import { colors } from "@/constants/colors";
 import { AppText } from "@/shared/components/AppText";
 import { useAuthStore } from "@/shared/stores/auth.store";
+import { router } from "expo-router";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -30,6 +31,7 @@ export function HomeHeader() {
           style={[styles.button, pressAnimatedStyle.animatedStyle]}
           onPressIn={pressAnimatedStyle.onPressIn}
           onPressOut={pressAnimatedStyle.onPressOut}
+          onPress={() => router.push("/(private)/history")}
         >
           <Trophy size={24} color={colors.accent.lightPurple} />
         </AnimatedPressable>

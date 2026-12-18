@@ -1,9 +1,8 @@
-import { Text, View } from "react-native";
+import HistoryView from "@/screens/history/History.view";
+import { useHistoryViewModel } from "@/screens/history/useHistory.viewModel";
 
 export default function History() {
-  return (
-    <View>
-      <Text>History Screen</Text>
-    </View>
-  );
+  const viewModel = useHistoryViewModel();
+
+  return <HistoryView {...viewModel} />;
 }
