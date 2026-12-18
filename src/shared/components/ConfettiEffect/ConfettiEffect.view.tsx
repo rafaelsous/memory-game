@@ -32,6 +32,19 @@ export function ConfettiEffect({
 
   useEffect(() => {
     if (active) {
+      idCounterRef.current = 0;
+
+      const burstPieces: ConfettiConfig[] = Array.from(
+        { length: burstCount },
+        () => {
+          idCounterRef.current += 1;
+
+          return createConfettiPiece(idCounterRef.current, true);
+        },
+      );
+
+      setPieces(burstPieces);
+
       intervalRef.current = setInterval(() => {
         const newPieces: ConfettiConfig[] = Array.from(
           { length: continuousCount },
@@ -46,8 +59,25 @@ export function ConfettiEffect({
       }, continuousInterval);
 
       cleanupRef.current = setInterval(cleanup, 2000);
+    } else {
+      setPieces([]);
+
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+
+      if (cleanupRef.current) {
+        clearInterval(cleanupRef.current);
+        cleanupRef.current = null;
+      }
     }
-  }, [active, cleanup, continuousCount, continuousInterval]);
+
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+      if (cleanupRef.current) clearInterval(cleanupRef.current);
+    };
+  }, [active, cleanup, continuousCount, continuousInterval, burstCount]);
 
   return <View />;
 }
